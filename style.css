@@ -1,0 +1,292 @@
+/* style.css */
+
+/* * =============================================
+ * --- Table of Contents ---
+ * =============================================
+ * 1. Root Variables & Global Styles
+ * 2. Layout & Container
+ * 3. Header
+ * 4. Input & Add Button
+ * 5. Filter Section
+ * 6. Task List & Items
+ * 7. Task Actions (Edit/Delete Buttons)
+ * 8. Pop-up Notifications
+ * 9. Animations & Keyframes
+ * 10. Responsive Design (Media Queries)
+ * =============================================
+ */
+
+/* 1. Root Variables & Global Styles */
+:root {
+    --primary-color: #4a6fa5;
+    --primary-hover-color: #6b98d1; /* Renamed for clarity */
+    --background-color: #f5f7fa;
+    --text-color: #333;
+    --completed-color: #888;
+    --border-color: #e0e0e0; /* Added for consistency */
+    --error-color: #e74c3c;
+    --success-color: #2ecc71;
+    --white-color: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 2rem 1rem; /* Use rem for scalability */
+    display: flex;
+    justify-content: center;
+}
+
+/* 2. Layout & Container */
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--white-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 25px var(--shadow-color);
+    padding: 2.5rem;
+    border: 1px solid var(--border-color);
+}
+
+/* 3. Header */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* 4. Input & Add Button */
+.input-section {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+#task-input {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px 0 0 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+#task-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+}
+
+#add-btn {
+    padding: 0.8rem 1.5rem;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease-in-out;
+}
+
+#add-btn:hover {
+    background-color: var(--primary-hover-color);
+    transform: scale(1.05);
+}
+
+#add-btn:active {
+    transform: scale(1);
+}
+
+/* 5. Filter Section */
+.filter-section {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease-in-out;
+}
+
+.filter-btn:hover {
+    background-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* 6. Task List & Items */
+.task-list {
+    list-style-type: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    animation: fadeIn 0.4s ease-out;
+    transition: background-color 0.3s ease;
+}
+
+.task-item:hover {
+    background-color: #fcfcfc;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-checkbox {
+    margin-right: 1rem;
+    transform: scale(1.3);
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.task-text {
+    flex-grow: 1;
+    word-break: break-word;
+    transition: color 0.3s ease;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--completed-color);
+}
+
+/* 7. Task Actions (Edit/Delete Buttons) */
+.task-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.edit-btn, .delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #999;
+    padding: 0.25rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.edit-btn:hover {
+    color: var(--primary-hover-color);
+    transform: scale(1.2);
+}
+
+.delete-btn:hover {
+    color: var(--error-color);
+    transform: scale(1.2);
+}
+
+/* 8. Pop-up Notifications */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: var(--white-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    z-index: 1000;
+}
+
+.notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -10px);
+}
+
+.notification.error {
+    background-color: var(--error-color);
+}
+
+.notification.success {
+    background-color: var(--success-color);
+}
+
+/* 9. Animations & Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 10. Responsive Design (Media Queries) */
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .input-section {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    #task-input, #add-btn {
+        border-radius: 8px;
+    }
+
+    .filter-section {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        flex-grow: 1;
+        min-width: 90px;
+    }
+
+    .task-item {
+        padding: 0.75rem;
+    }
+}

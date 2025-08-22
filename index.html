@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> To-Do List</h1>
+            <p>Stay organized and productive</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <input type="text" id="task-input" placeholder="Enter a new task..." aria-label="New task input">
+                <button id="add-btn" aria-label="Add new task">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+            </div>
+            
+            <div class="filter-section" role="menubar" aria-label="Task filters">
+                <button class="filter-btn active" data-filter="all" role="menuitem">All</button>
+                <button class="filter-btn" data-filter="active" role="menuitem">Active</button>
+                <button class="filter-btn" data-filter="completed" role="menuitem">Completed</button>
+            </div>
+            
+            <ul id="task-list" class="task-list">
+                </ul>
+        </main>
+    </div>
+    
+    <div id="notification" class="notification" role="alert" aria-live="assertive"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
